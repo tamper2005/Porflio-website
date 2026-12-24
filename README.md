@@ -61,6 +61,7 @@ A 4-layer high-voltage BMS hardware platform for an **18S battery pack**, built 
 | **What** | Cell monitoring hardware for a high-voltage EV pack |
 | **How** | Isolated SPI interfaces, low-noise analog front-end layout, multi-channel temperature acquisition |
 | **Stack** | Altium Designer · LTC6813 · 4-layer PCB |
+| **Repo** | [tamper2005/Battery-Management-System](https://github.com/tamper2005/Battery-Management-System) |
 
 </details>
 
