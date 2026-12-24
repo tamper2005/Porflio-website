@@ -28,7 +28,7 @@ Start with the **[529 V accumulator management system](#what-i-build)**, then th
 <summary><b>🧠 "Show me digital design"</b></summary>
 <br>
 
-Go to the **[16-bit ALU](#what-i-build)** and the **[FPGA parking system](#what-i-build)**, then the **[digital flow](#how-i-build-it)**.
+Go to the **[16-bit ALU and Sky130 adder study](#what-i-build)** and the **[FPGA parking system](#what-i-build)**, then the **[digital flow](#how-i-build-it)**. FIFO analysis and UART projects are in progress.
 
 </details>
 
@@ -78,10 +78,12 @@ A custom AMS for a **126s3p, 378-cell** accumulator, using daisy-chained **LTC68
 </details>
 
 <details>
-<summary><b>02 · 16-bit ALU in Verilog RTL</b> — Verilog · SystemVerilog · Vivado · in progress</summary>
+<summary><b>02 · 16-bit ALU and Sky130 adder study</b> — Verilog · SystemVerilog · Vivado · Sky130 · in progress</summary>
 <br>
 
 A modular 16-bit ALU with arithmetic, logical and shift operations and **zero, carry and overflow** flags, built from a multiplexed datapath and control logic. It's being verified with a **self-checking SystemVerilog testbench**, using directed and randomized stimulus, against a reference model.
+
+Next, it grows into a **comparative study**: different adder architectures taken to layout on the SkyWater **Sky130** PDK, compared for layout and power efficiency.
 
 </details>
 
@@ -98,6 +100,22 @@ FSM-based password access control and real-time occupancy tracking from IR senso
 <br>
 
 Solved **five switching angles** by Newton–Raphson to null the 5th to 13th harmonics, then verified **20 dB suppression** by FFT, with about **10× fewer switching events** than SPWM.
+
+</details>
+
+<details>
+<summary><b>05 · FIFO analysis</b> — in progress</summary>
+<br>
+
+Write-up coming soon.
+
+</details>
+
+<details>
+<summary><b>06 · UART</b> — in progress</summary>
+<br>
+
+Write-up coming soon.
 
 </details>
 
