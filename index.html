@@ -1,176 +1,384 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kritagya Tripathi — Portfolio</title>
+<meta name="description" content="Kritagya Tripathi, third-year EEE undergraduate at MIT Manipal working on digital design, verification and embedded hardware. Projects include a 529 V accumulator management system, a 16-bit ALU in Verilog, an FPGA parking system and a SHE-PWM inverter.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background:#0e1110}
 ::selection{background:#c75b39;color:#f4f1ea}
 @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-300px)}}
 @keyframes pulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
 a{color:inherit}
-.nav-a:hover{color:var(--ink)!important}
-.cta-resume:hover{background:var(--ink)!important;color:var(--bg)!important}
-.email-btn:hover{background:var(--accent)!important;transform:translateY(-2px)}
-.back-top:hover{color:var(--ink)!important}
-.titlelink:hover{color:var(--accent)!important}
-</style></head>
-<body style="margin:0">
-<div id="root" data-theme="dark" style="position:relative;font-family:'Hanken Grotesk',sans-serif;color:var(--ink);background:var(--bg);background-image:radial-gradient(var(--line2) 1px,transparent 1px);background-size:32px 32px;overflow-x:hidden;transition:background-color .5s ease,color .5s ease;min-height:100vh">
-<canvas id="pcb" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55;transform:perspective(1000px) scale(1.18);transform-origin:center 38%;will-change:transform;transition:opacity .5s ease"></canvas>
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mono{font-family:'JetBrains Mono',monospace}
+.acc{color:var(--accent)}
 
-<nav style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,5vw,72px);backdrop-filter:blur(10px);background:var(--nav);border-bottom:1px solid var(--line);transition:background-color .5s ease,border-color .5s ease">
-  <a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit">
-    <span style="display:grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--accent);color:var(--accent);font-family:'JetBrains Mono',monospace;font-weight:600;font-size:14px;border-radius:3px">KT</span>
-    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)">Kritagya Tripathi</span></a>
-  <div style="display:flex;align-items:center;gap:clamp(12px,2.2vw,30px)">
-    <a href="#work" class="nav-a" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-decoration:none">Work</a>
-    <a href="#skills" class="nav-a" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-decoration:none">Skills</a>
-    <a href="#experience" class="nav-a" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-decoration:none">Experience</a>
-    <button id="themeBtn" aria-label="Toggle theme" style="display:inline-flex;align-items:center;gap:8px;background:none;border:1.5px solid var(--line2);border-radius:3px;padding:8px 12px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);transition:all .25s">
-      <span style="width:12px;height:12px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)"></span><span id="themeLabel">Dark</span></button>
-    <a href="#" class="cta-resume" style="display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border:1.5px solid var(--ink);border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;transition:all .25s">Résumé ↗</a>
+#root{--bg:#0e1110;--nav:rgba(14,17,16,.82);--ink:#ece7db;--body:#cfc8ba;--body2:#b6afa1;--soft:#8c9382;--line:#23281f;--line2:#2d3328;--thumb:#161a12;--mut:#6f7666;--mut2:#5e6455;--mut3:#474d40;--accent:#c75b39;--pass:#96d48c;
+  position:relative;font-family:'Hanken Grotesk',sans-serif;color:var(--ink);background:var(--bg);background-image:radial-gradient(var(--line2) 1px,transparent 1px);background-size:32px 32px;overflow-x:clip;transition:background-color .5s ease,color .5s ease;min-height:100vh}
+#pcb{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55;transform:perspective(1000px) scale(1.18);transform-origin:center 38%;will-change:transform;transition:opacity .5s ease}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,5vw,72px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:var(--nav);border-bottom:1px solid var(--line);transition:background-color .5s ease,border-color .5s ease}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo{display:grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--accent);color:var(--accent);font:600 14px 'JetBrains Mono',monospace;border-radius:3px;flex:none}
+.brand-name{font:12px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.nav-r{display:flex;align-items:center;gap:clamp(10px,2.2vw,28px)}
+.nav-a{font:12px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-decoration:none;padding:14px 0}
+.nav-a:hover{color:var(--ink)}
+@media(max-width:760px){.nav-a{display:none}}
+@media(max-width:480px){.brand-name{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;background:none;border:1.5px solid var(--line2);border-radius:3px;cursor:pointer;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+.btn:hover{color:var(--ink);border-color:var(--ink)}
+.btn.ink{border-color:var(--ink);color:var(--ink)}
+.btn.ink:hover{background:var(--ink);color:var(--bg)}
+.btn.on,.btn.on:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:disabled:hover{background:none;color:var(--ink)}
+.theme-i{width:12px;height:12px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+
+/* hero */
+.hero{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(64px,12vh,140px) clamp(16px,5vw,72px) clamp(48px,8vh,96px)}
+.wave{position:absolute;left:0;right:0;bottom:4%;overflow:hidden;opacity:.4;pointer-events:none}
+.wave svg{width:2400px;height:150px;display:block;animation:drift 7s linear infinite}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:26px;font:13px 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2.4s ease-in-out infinite;flex:none}
+h1{font-family:'Newsreader',serif;font-weight:500;font-size:clamp(46px,9.2vw,116px);line-height:.96;letter-spacing:-.02em;max-width:14ch}
+.lead{font-family:'Newsreader',serif;font-size:clamp(20px,2.6vw,30px);line-height:1.42;color:var(--body);max-width:34ch;margin-top:30px}
+.lead em{color:var(--accent)}
+.meta{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:36px;font:12px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cta .btn{background:var(--bg)}
+
+/* key numbers */
+.stats{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 clamp(16px,5vw,72px)}
+.stats>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 clamp(20px,3vw,40px);border-top:1.5px solid var(--ink)}
+.stat{padding:26px 0;border-bottom:1px solid var(--line)}
+.stat b{display:block;white-space:nowrap;font-family:'Newsreader',serif;font-weight:500;font-size:clamp(34px,4vw,50px);line-height:1;letter-spacing:-.02em}
+.stat b small{font-size:.45em;letter-spacing:0;margin-left:4px;color:var(--soft)}
+.stat>span{display:block;margin-top:12px;font-size:15px;line-height:1.45;color:var(--body2);max-width:26ch}
+
+/* sections */
+.sec{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(48px,8vh,96px) clamp(16px,5vw,72px)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:1.5px solid var(--ink);padding-bottom:18px;margin-bottom:8px}
+.sec-head h2{font-family:'Newsreader',serif;font-weight:500;font-size:clamp(30px,4.4vw,52px);letter-spacing:-.01em}
+.sec-head span{font:13px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--soft);white-space:nowrap}
+
+/* projects */
+.proj{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,400px);gap:clamp(16px,3vw,40px);align-items:start;padding:clamp(28px,4vw,48px) 8px;border-bottom:1px solid var(--line);transition:background .3s}
+.proj:hover{background:rgba(199,91,57,.05)}
+.num{font:14px 'JetBrains Mono',monospace;color:var(--accent);padding-top:8px}
+.proj h3{font-family:'Newsreader',serif;font-weight:500;font-size:clamp(24px,3vw,36px);line-height:1.08;letter-spacing:-.01em}
+.proj h3 a{text-decoration:none;transition:color .2s}
+.proj h3 a:hover{color:var(--accent)}
+.arr{color:var(--accent);font-size:.62em;vertical-align:super;margin-left:5px;font-family:'JetBrains Mono',monospace}
+.sub{font:12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:10px}
+.proj p{font-size:clamp(15px,1.5vw,17px);line-height:1.6;color:var(--body2);max-width:58ch;margin-top:14px}
+.proj ul{margin-top:14px;padding-left:18px;color:var(--body2);font-size:15px;line-height:1.55;max-width:58ch;display:grid;gap:8px}
+.proj li::marker{color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{font:11px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px}
+.tag.hot{color:var(--accent);border-color:var(--accent)}
+.yr{font:11px 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--mut2);padding:5px 4px}
+.side{display:grid;gap:16px}
+@media(max-width:880px){.proj{grid-template-columns:32px minmax(0,1fr)}.proj>.demo,.proj>.thumb,.proj>.side{grid-column:1/-1}}
+
+.thumb{border:1px solid var(--line2);border-radius:4px;overflow:hidden;aspect-ratio:4/3;background:#f0f0f0}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .thumb img{transform:scale(1.04)}
+.seg7{background:#141110;display:grid;place-items:center}
+.seg7 svg{width:82%;height:auto}
+
+/* demos */
+.demo{border:1px solid var(--line2);border-radius:4px;background:var(--thumb);padding:16px}
+.demo-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.demo-h b{color:var(--ink);font-size:15px;font-weight:600;letter-spacing:.02em}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.note{font-size:13px;line-height:1.45;color:var(--soft);margin-top:12px}
+
+.cells{display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:14px;padding-bottom:1px;border-bottom:1px solid var(--line2)}
+.cells i{flex:1;display:block;background:var(--mut3);border-radius:2px 2px 0 0}
+.cells i.hi,.cells i.lo{background:var(--accent)}
+
+.alu-in{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.alu-in label{font:11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.alu-in input{display:block;width:100%;margin-top:6px;min-height:44px;padding:8px 10px;font:16px 'JetBrains Mono',monospace;color:var(--ink);background:var(--bg);border:1.5px solid var(--line2);border-radius:3px}
+.ops .btn{padding:8px 10px;min-width:48px}
+.bits{margin-top:14px;display:grid;gap:4px;font:13px 'JetBrains Mono',monospace}
+.bits div{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;color:var(--body2);transition:opacity .2s}
+.bits div.off{opacity:.35}
+.bits .res{color:var(--ink);font-weight:600;border-top:1px solid var(--line2);padding-top:6px;margin-top:2px}
+.bits em{font-style:normal;color:var(--soft)}
+.flags{align-items:center}
+.flag{display:inline-grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--line2);border-radius:3px;font:600 13px 'JetBrains Mono',monospace;color:var(--mut)}
+.flag.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.flags .btn{margin-left:auto}
+
+#sheWave{display:block;width:100%;height:96px;margin-top:14px}
+.wave-a{stroke:var(--line2);stroke-width:1;vector-effect:non-scaling-stroke}
+.wave-p{fill:none;stroke:var(--body2);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.wave-s{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.spec{display:grid;gap:6px;margin-top:12px}
+.sp{display:grid;grid-template-columns:36px minmax(0,1fr) 54px;align-items:center;gap:8px;font:12px 'JetBrains Mono',monospace;color:var(--soft)}
+.sp i{height:10px;background:var(--line2);border-radius:2px;overflow:hidden}
+.sp b{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.sp em{font-style:normal;text-align:right;color:var(--ink)}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin-top:14px;font:11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.mrow b{color:var(--ink);font-size:13px}
+.mrow input{grid-column:1/-1;width:100%;height:44px;accent-color:var(--accent);cursor:pointer}
+
+/* experience */
+.job{display:grid;grid-template-columns:120px minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:clamp(22px,3vw,34px) 0}
+.when{font:14px 'JetBrains Mono',monospace;color:var(--accent);display:flex;align-items:flex-start;gap:12px}
+.when i{width:9px;height:9px;border-radius:50%;border:2px solid var(--accent);margin-top:4px;flex:none}
+.job h3{font-family:'Newsreader',serif;font-weight:500;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.01em}
+.org{font:13px 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--soft);margin-top:6px}
+.job ul{margin-top:16px;padding-left:18px;display:grid;gap:10px;font-size:16px;line-height:1.55;color:var(--body2);max-width:66ch}
+.job li::marker{color:var(--accent)}
+@media(max-width:640px){.job{grid-template-columns:minmax(0,1fr)}}
+
+.tb{margin-top:28px;border:1px solid var(--line2);border-radius:4px;background:var(--thumb);padding:18px;font:13px/1.6 'JetBrains Mono',monospace;max-width:820px}
+.tb-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;color:var(--ink)}
+.tb-c{color:var(--soft);margin-top:6px}
+.tb ol{list-style:none;display:grid;gap:10px;margin-top:14px}
+.tb li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;color:var(--body);transition:opacity .2s}
+.tb li b{color:var(--pass);font-weight:600}
+.tb li.wait{opacity:.3}
+.tb li.run b{color:var(--accent)}
+.tb-sum{margin-top:14px;padding-top:12px;border-top:1px solid var(--line2);color:var(--pass);font-weight:600}
+
+/* skills, education */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(28px,4vw,56px);margin-top:44px}
+.skills h3{font:12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.skills ul{list-style:none;display:grid;gap:11px}
+.skills li{font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px}
+.skills li::before{content:"";width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(32px,5vw,72px);margin-top:36px}
+.edu h3{font-family:'Newsreader',serif;font-weight:500;font-size:22px;line-height:1.25}
+.edu .org{margin-top:8px}
+.edu p{font-size:16px;line-height:1.6;color:var(--body2);margin-top:14px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{font:11px 'JetBrains Mono',monospace;letter-spacing:.05em;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px}
+
+/* contact */
+.contact{text-align:center}
+.contact h2{font-family:'Newsreader',serif;font-weight:500;font-size:clamp(40px,8vw,96px);line-height:1;letter-spacing:-.02em;margin-top:22px}
+.email{display:inline-flex;align-items:center;gap:12px;margin-top:42px;padding:16px 26px;background:var(--ink);color:var(--bg);border-radius:4px;font:15px 'JetBrains Mono',monospace;letter-spacing:.02em;text-decoration:none;overflow-wrap:anywhere;transition:background .25s,transform .25s}
+.email:hover{background:var(--accent);transform:translateY(-2px)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin-top:30px}
+.links a{font:13px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);text-decoration:none;border-bottom:1px solid transparent;padding:12px 0 2px}
+.links a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px clamp(16px,5vw,72px);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font:11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wave svg,.dot{animation:none}*{transition:none!important}}
+</style></head>
+<body>
+<div id="root" data-theme="dark">
+<canvas id="pcb" aria-hidden="true"></canvas>
+
+<nav class="nav">
+  <a href="#top" class="brand"><span class="logo">KT</span><span class="brand-name">Kritagya Tripathi</span></a>
+  <div class="nav-r">
+    <a href="#work" class="nav-a">Work</a>
+    <a href="#experience" class="nav-a">Experience</a>
+    <a href="#skills" class="nav-a">Skills</a>
+    <button id="themeBtn" class="btn" type="button" aria-label="Toggle light and dark theme"><span class="theme-i"></span><span id="themeLabel">Light</span></button>
+    <a href="resume.pdf" target="_blank" rel="noopener" class="btn ink">Résumé ↗</a>
   </div>
 </nav>
 
-<header id="top" style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(70px,13vh,150px) clamp(20px,5vw,72px) clamp(60px,9vh,110px)">
-  <div style="position:absolute;left:0;right:0;bottom:7%;overflow:hidden;opacity:.4;pointer-events:none">
-    <svg viewBox="0 0 2400 200" style="width:2400px;height:150px;display:block;animation:drift 7s linear infinite">
-      <path d="M0 100 Q75 40 150 100 Q225 160 300 100 Q375 40 450 100 Q525 160 600 100 Q675 40 750 100 Q825 160 900 100 Q975 40 1050 100 Q1125 160 1200 100 Q1275 40 1350 100 Q1425 160 1500 100 Q1575 40 1650 100 Q1725 160 1800 100 Q1875 40 1950 100 Q2025 160 2100 100 Q2175 40 2250 100 Q2325 160 2400 100" fill="none" stroke="var(--accent)" stroke-width="1.5"/></svg></div>
+<header id="top" class="hero">
+  <div class="wave" aria-hidden="true">
+    <svg viewBox="0 0 2400 200"><path d="M0 100 Q75 40 150 100 Q225 160 300 100 Q375 40 450 100 Q525 160 600 100 Q675 40 750 100 Q825 160 900 100 Q975 40 1050 100 Q1125 160 1200 100 Q1275 40 1350 100 Q1425 160 1500 100 Q1575 40 1650 100 Q1725 160 1800 100 Q1875 40 1950 100 Q2025 160 2100 100 Q2175 40 2250 100 Q2325 160 2400 100" style="fill:none;stroke:var(--accent);stroke-width:1.5"/></svg></div>
   <div id="hero" style="position:relative;z-index:1">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:26px">
-      <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2.4s ease-in-out infinite"></span>
-      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)">Electronics · Embedded · VLSI</span></div>
-    <h1 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(46px,9.2vw,116px);line-height:.96;letter-spacing:-.02em;max-width:14ch">Kritagya Tripathi<span style="color:var(--accent)">.</span></h1>
-    <p style="font-family:'Newsreader',serif;font-size:clamp(20px,2.6vw,30px);line-height:1.42;color:var(--body);max-width:30ch;margin-top:30px">Pre Final-year Electrical and electronics student designing the <em style="font-style:italic;color:var(--accent)">converter</em>, the <em style="font-style:italic;color:var(--accent)">silicon</em>, and the firmware that ties them together.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:40px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)">
-      <span>◰ Gurugram,India</span><span>◷ Open to 2027 new-grad &amp; internships</span><span>✶ BTech EEE · MIT Manipal</span></div>
+    <div class="eyebrow"><span class="dot"></span>Hardware design · Verification · Embedded</div>
+    <h1>Kritagya Tripathi<span class="acc">.</span></h1>
+    <p class="lead">Third-year EEE undergraduate targeting <em>digital design</em> and <em>verification</em>, with hands-on time on Verilog RTL, FPGAs and a <em>529 V</em> Formula Student race car.</p>
+    <div class="meta"><span>◰ Gurugram, India</span><span>◷ Open to internships</span><span>✶ B.Tech EEE · MIT Manipal · 2024–2028</span></div>
+    <div class="cta">
+      <a class="btn ink" href="https://github.com/tamper2005" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn ink" href="https://www.linkedin.com/in/kritagya-tripathi-b530a5212/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    </div>
   </div>
 </header>
 
-<section id="work" style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(40px,7vh,90px) clamp(20px,5vw,72px)">
-  <div data-reveal style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:1.5px solid var(--ink);padding-bottom:18px;margin-bottom:8px">
-    <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(30px,4.4vw,52px);letter-spacing:-.01em">Selected Work</h2>
-    <span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;color:var(--soft)">[ 04 PROJECTS ]</span></div>
-  
-    <div data-reveal data-project style="display:grid;grid-template-columns:64px 1fr clamp(140px,22vw,260px);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(24px,3.5vw,40px) 8px;border-bottom:1px solid var(--line);transition:background .3s,padding-left .3s">
-      <span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent);align-self:start;padding-top:6px">01</span>
-      <div><h3 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(22px,3vw,36px);line-height:1.08;letter-spacing:-.01em"><a href="https://github.com/tamper2005/Battery-Management-System" target="_blank" rel="noopener" class="titlelink" style="color:inherit;text-decoration:none">HV EV Battery Management system<span style="color:var(--accent);font-size:.62em;vertical-align:super;margin-left:5px;font-family:'JetBrains Mono',monospace">↗</span></a></h3>
-        <p style="font-size:clamp(14px,1.5vw,17px);line-height:1.55;color:var(--body2);max-width:54ch;margin-top:12px">A ground-up BMS for an 18S pack of Molicel P50B 21700 high-drain cells, built for e-bikes and light EVs. Teensy 4.1 firmware reads all 18 cells and nine thermistors through an Analog Devices LTC6813 and latches a shutdown on any over-temperature or communication fault. Trace widths, via sizes and balancing resistors are derived from first principles and checked against datasheets and IPC standards.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">EV</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">PCB</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">Firmware</span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--mut2);padding:5px 4px">2025</span>
-        </div></div>
-      <div data-thumb style="aspect-ratio:4/3;border:1px solid var(--line2);border-radius:4px;overflow:hidden;background-color:#f0f0f0;transition:transform .4s cubic-bezier(.2,.7,.2,1)">
-        <img src="images/bms-pcb.png" alt="3D render of the BMS circuit board, with the LTC6813 at the centre, balancing transistors and cell connectors" width="958" height="735" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+<section class="stats" aria-label="Highlights"><div data-reveal>
+  <div class="stat"><b>529<small>V</small></b><span>Formula Student accumulator, 378 cells monitored</span></div>
+  <div class="stat"><b>200<span class="acc"> → </span>17<small>mV</small></b><span>Max cell deviation after active balancing</span></div>
+  <div class="stat"><b>0</b><span>Scrutineering non-conformances at FS Switzerland and FS Portugal</span></div>
+  <div class="stat"><b>70<small>%</small></b><span>Packaging space saved by integrating the cell sensing</span></div>
+</div></section>
+
+<section id="work" class="sec">
+  <div data-reveal class="sec-head"><h2>Selected Work</h2><span>[ 04 PROJECTS ]</span></div>
+
+  <article data-reveal class="proj">
+    <span class="num">01</span>
+    <div>
+      <h3><a href="https://github.com/tamper2005/Battery-Management-System" target="_blank" rel="noopener">529 V Accumulator Management System<span class="arr">↗</span></a></h3>
+      <p class="sub">Formula Manipal</p>
+      <p>A custom AMS for a 126s3p, 378-cell accumulator, using daisy-chained LTC6813-1 monitors over isoSPI to measure every cell's voltage and temperature. Integrating the sensing cut packaging space by 70%.</p>
+      <ul>
+        <li>Built a per-cell measurement-error budget (ADC modes, filter leakage, 147 µs sampling skew). Skew was the dominant error, so the acquisition firmware was revised for coherent sampling.</li>
+        <li>Implemented active balancing, bringing max cell deviation from 200 mV to 17 mV, and an Extended Kalman Filter for state-of-charge estimation.</li>
+        <li>Each board's LTC6813 reads 18 cells and nine thermistors, and the Teensy 4.1 firmware latches a shutdown on any over-temperature or communication fault.</li>
+        <li>Validated AMS–VCU messaging, timeouts and fault handling with a cell-voltage and thermistor simulator, a Python test suite and CAN logging.</li>
+        <li>Designed 4-layer HV PCBs to FS creepage rules, with trace widths, via sizes and balancing resistors derived from first principles and checked against datasheets and IPC standards.</li>
+      </ul>
+      <div class="tags"><span class="tag">Embedded C</span><span class="tag">Python</span><span class="tag">LTC6813-1</span><span class="tag">isoSPI</span><span class="tag">CAN</span><span class="tag">Teensy 4.1</span><span class="tag">Altium</span></div>
     </div>
-    <div data-reveal data-project style="display:grid;grid-template-columns:64px 1fr clamp(140px,22vw,260px);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(24px,3.5vw,40px) 8px;border-bottom:1px solid var(--line);transition:background .3s,padding-left .3s">
-      <span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent);align-self:start;padding-top:6px">02</span>
-      <div><h3 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(22px,3vw,36px);line-height:1.08;letter-spacing:-.01em">Sub-1µA Wearable ECG Front-End</h3>
-        <p style="font-size:clamp(14px,1.5vw,17px);line-height:1.55;color:var(--body2);max-width:54ch;margin-top:12px">A 4-layer analog front-end PCB capturing single-lead ECG at under one microamp, streaming over BLE to a companion app. Designed for 30-day coin-cell battery life.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">Analog</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">PCB</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">BLE</span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--mut2);padding:5px 4px">2025</span>
-        </div></div>
-      <div data-thumb style="aspect-ratio:4/3;border:1px solid var(--line2);border-radius:4px;background-color:var(--thumb);background-image:repeating-linear-gradient(45deg,transparent,transparent 7px,rgba(199,91,57,.09) 7px,rgba(199,91,57,.09) 8px);display:grid;place-items:center;transition:transform .4s cubic-bezier(.2,.7,.2,1)">
-        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--mut);text-align:center;padding:8px">[ PCB 3D render ]</span></div>
+    <div class="side">
+      <div class="thumb"><img src="images/bms-pcb.png" alt="3D render of the AMS circuit board, with the LTC6813 at the centre, balancing transistors and cell connectors" width="958" height="735" loading="lazy"></div>
+      <div class="demo" id="bal">
+        <div class="demo-h"><span>Max cell deviation</span><b id="balDev" aria-live="polite">200 mV</b></div>
+        <div class="cells" id="cells" role="img" aria-label="Bar chart of 18 cell voltages"></div>
+        <div class="row"><button class="btn ink" type="button" id="balGo">Balance</button><button class="btn" type="button" id="balReset">Unbalance</button></div>
+        <p class="note">Try it: one 18-cell LTC6813 board, balanced from 200 mV to 17 mV.</p>
+      </div>
     </div>
-    <div data-reveal data-project style="display:grid;grid-template-columns:64px 1fr clamp(140px,22vw,260px);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(24px,3.5vw,40px) 8px;border-bottom:1px solid var(--line);transition:background .3s,padding-left .3s">
-      <span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent);align-self:start;padding-top:6px">03</span>
-      <div><h3 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(22px,3vw,36px);line-height:1.08;letter-spacing:-.01em"><a href="https://www.netflix.com/watch/81711838?trackId=155573558" target="_blank" rel="noopener" class="titlelink" style="color:inherit;text-decoration:none">RISC-V Core Tapeout — Sky130<span style="color:var(--accent);font-size:.62em;vertical-align:super;margin-left:5px;font-family:'JetBrains Mono',monospace">↗</span></a></h3>
-        <p style="font-size:clamp(14px,1.5vw,17px);line-height:1.55;color:var(--body2);max-width:54ch;margin-top:12px">A 5-stage in-order RV32I pipeline written in SystemVerilog and pushed through the OpenLANE flow to GDSII on the SkyWater 130nm open PDK.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">VLSI</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">SystemVerilog</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">OpenLANE</span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--mut2);padding:5px 4px">2025</span>
-        </div></div>
-      <div data-thumb style="aspect-ratio:4/3;border:1px solid var(--line2);border-radius:4px;background-color:var(--thumb);background-image:repeating-linear-gradient(45deg,transparent,transparent 7px,rgba(199,91,57,.09) 7px,rgba(199,91,57,.09) 8px);display:grid;place-items:center;transition:transform .4s cubic-bezier(.2,.7,.2,1)">
-        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--mut);text-align:center;padding:8px">[ GDS layout ]</span></div>
+  </article>
+
+  <article data-reveal class="proj">
+    <span class="num">02</span>
+    <div>
+      <h3>16-bit ALU in Verilog RTL</h3>
+      <p class="sub">Digital design and verification</p>
+      <p>A modular 16-bit ALU with arithmetic, logical and shift operations and zero, carry and overflow flags, built from a multiplexed datapath and control logic. It's being verified with a self-checking SystemVerilog testbench, using directed and randomized stimulus, against a reference model.</p>
+      <div class="tags"><span class="tag">Verilog</span><span class="tag">SystemVerilog</span><span class="tag">Vivado</span><span class="tag hot">In progress</span></div>
     </div>
-    <div data-reveal data-project style="display:grid;grid-template-columns:64px 1fr clamp(140px,22vw,260px);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(24px,3.5vw,40px) 8px;border-bottom:1px solid var(--line);transition:background .3s,padding-left .3s">
-      <span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent);align-self:start;padding-top:6px">04</span>
-      <div><h3 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(22px,3vw,36px);line-height:1.08;letter-spacing:-.01em">Quadcopter Flight Controller</h3>
-        <p style="font-size:clamp(14px,1.5vw,17px);line-height:1.55;color:var(--body2);max-width:54ch;margin-top:12px">Bare-metal-to-RTOS firmware on an STM32F4 running a complementary-filter sensor fusion loop at 1 kHz with failsafe and telemetry over a custom link.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">Embedded</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">STM32</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">FreeRTOS</span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--mut2);padding:5px 4px">2024</span>
-        </div></div>
-      <div data-thumb style="aspect-ratio:4/3;border:1px solid var(--line2);border-radius:4px;background-color:var(--thumb);background-image:repeating-linear-gradient(45deg,transparent,transparent 7px,rgba(199,91,57,.09) 7px,rgba(199,91,57,.09) 8px);display:grid;place-items:center;transition:transform .4s cubic-bezier(.2,.7,.2,1)">
-        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--mut);text-align:center;padding:8px">[ Firmware / bench ]</span></div>
+    <div class="demo" id="alu">
+      <div class="alu-in"><label>A <input id="aluA" type="number" inputmode="numeric" min="0" max="65535" value="40000"></label><label>B <input id="aluB" type="number" inputmode="numeric" min="0" max="65535" value="30000"></label></div>
+      <div class="row ops" id="aluOps" role="group" aria-label="Operation"></div>
+      <div class="bits" aria-live="polite">
+        <div><span>A</span><code id="bA"></code><em id="dA"></em></div>
+        <div id="rowB"><span>B</span><code id="bB"></code><em id="dB"></em></div>
+        <div class="res"><span>=</span><code id="bR"></code><em id="dR"></em></div>
+      </div>
+      <div class="row flags"><span class="flag" id="fZ" title="Zero">Z</span><span class="flag" id="fC" title="Carry">C</span><span class="flag" id="fV" title="Overflow">V</span><button class="btn" type="button" id="aluRnd">Random stimulus</button></div>
+      <p class="note">Try it: a JavaScript model of what the ALU computes. Shifts move A by one bit; C on SUB means borrow.</p>
     </div>
+  </article>
+
+  <article data-reveal class="proj">
+    <span class="num">03</span>
+    <div>
+      <h3>FPGA-Based Parking Management System</h3>
+      <p class="sub">Digital design</p>
+      <p>FSM-based password access control and real-time occupancy tracking from IR sensors on a Nexys FPGA, shown on a multiplexed seven-segment display. Verified in simulation before on-board testing.</p>
+      <div class="tags"><span class="tag">Verilog</span><span class="tag">Vivado</span><span class="tag">Nexys FPGA</span></div>
+    </div>
+    <div class="thumb seg7" role="img" aria-label="Seven-segment display reading OPEn"><svg id="seg7" viewBox="0 0 260 110"></svg></div>
+  </article>
+
+  <article data-reveal class="proj">
+    <span class="num">04</span>
+    <div>
+      <h3>SHE-PWM Three-Phase Inverter</h3>
+      <p class="sub">Power electronics</p>
+      <p>Solved five switching angles by Newton–Raphson to null the 5th to 13th harmonics, then verified 20 dB suppression by FFT, with about 10× fewer switching events than SPWM.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">MATLAB</span><span class="tag">Newton–Raphson</span><span class="tag">FFT</span></div>
+    </div>
+    <div class="demo" id="she">
+      <div class="demo-h"><span>Switching events per cycle</span></div>
+      <div class="row" id="sheModes" role="group" aria-label="Modulation"></div>
+      <svg id="sheWave" viewBox="0 0 360 90" preserveAspectRatio="none" role="img" aria-label="One cycle of the switching waveform with its fundamental"></svg>
+      <div class="demo-h" style="margin-top:10px"><span>Harmonic, % of fundamental</span></div>
+      <div class="spec" id="sheSpec"></div>
+      <label class="mrow">Modulation index <b id="sheMv">0.80</b><input id="sheM" type="range" min="0.2" max="1" step="0.01" value="0.8"></label>
+      <p class="note" id="sheNote" aria-live="polite"></p>
+    </div>
+  </article>
 </section>
 
-<section id="skills" style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(40px,7vh,90px) clamp(20px,5vw,72px)">
-  <div data-reveal style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:1.5px solid var(--ink);padding-bottom:18px;margin-bottom:44px">
-    <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(30px,4.4vw,52px);letter-spacing:-.01em">Toolkit</h2>
-    <span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;color:var(--soft)">[ STACK ]</span></div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(28px,4vw,56px)">
-    <div data-reveal><h3 style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px">Hardware</h3>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:11px">
-        <li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>Altium Designer</li><li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>KiCad</li><li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>LTspice</li><li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>Soldering / rework</li><li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>DFM &amp; bring-up</li><li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>DC-DC converter</li>
-      </ul></div>
-    <div data-reveal><h3 style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px">Embedded</h3>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:11px">
-        <li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>C / C++</li><li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>FreeRTOS · Zephyr</li><li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>ARM Cortex-M</li><li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>I²C / SPI / UART</li><li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>Bare-metal drivers</li>
-      </ul></div>
-    <div data-reveal><h3 style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px">VLSI / Digital</h3>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:11px">
-        <li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>Verilog / SystemVerilog</li><li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>OpenLANE</li><li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>Cadence Virtuoso</li><li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>Vivado</li><li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>Static timing</li>
-      </ul></div>
-    <div data-reveal><h3 style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px">Tools</h3>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:11px">
-        <li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>Python</li><li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>Git</li><li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>MATLAB</li><li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>Linux</li><li style="font-size:16px;color:var(--body);display:flex;align-items:center;gap:10px"><span style="width:4px;height:4px;background:var(--mut3);border-radius:50%;flex:none"></span>Scope / logic analyzer</li>
-      </ul></div></div>
-</section>
-
-<section id="experience" style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(40px,7vh,90px) clamp(20px,5vw,72px)">
-  <div data-reveal style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:1.5px solid var(--ink);padding-bottom:18px;margin-bottom:8px">
-    <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(30px,4.4vw,52px);letter-spacing:-.01em">Experience</h2>
-    <span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;color:var(--soft)">[ TIMELINE ]</span></div>
-  
-    <div data-reveal style="display:grid;grid-template-columns:120px 1fr;gap:clamp(16px,3vw,40px);padding:clamp(22px,3vw,34px) 0;border-bottom:1px solid var(--line)">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent);display:flex;align-items:flex-start;gap:12px"><span style="width:9px;height:9px;border-radius:50%;border:2px solid var(--accent);margin-top:4px;flex:none"></span>2024-2026</div>
-      <div><h3 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(20px,2.6vw,28px);letter-spacing:-.01em">Electronics and controls Engineer</h3>
-        <p style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.04em;color:var(--soft);margin-top:6px">Formula Manipal</p>
-        <p style="font-size:16px;line-height:1.55;color:var(--body2);max-width:60ch;margin-top:14px">As Electrical System Officer and Autonomous System Responsible for Team Formula Manipal, engineered the high-voltage electrical architecture, custom 4-layer power distribution boards in Altium Designer, and an 18-series LTC6813-based Battery Management System with integrated thermal telemetry. Developed C/C++ VCU firmware on Teensy 4.1 for real-time sensor plausibility and fault handling, while leading technical compliance and electrical safety documentation for competition.</p></div>
+<section id="experience" class="sec">
+  <div data-reveal class="sec-head"><h2>Experience</h2><span>[ TIMELINE ]</span></div>
+  <div data-reveal class="job">
+    <div class="when"><i></i>2024–2026</div>
+    <div>
+      <h3>Electronics &amp; Controls Engineer · Cost &amp; Manufacturing Lead</h3>
+      <p class="org">Formula Manipal</p>
+      <ul>
+        <li>Integrated the HV and LV electrical architecture across five subsystems.</li>
+        <li>Wrote the system specification (Electrical System Form) and FMEA for the tractive system, AMS, IMD and shutdown circuit, then ran system tests and internal audits to debug hardware faults before competition.</li>
+        <li>As Cost &amp; Manufacturing Lead, prepared a 25-page BOM and Costed Carbonized BOM for the tractive system.</li>
+      </ul>
+      <div class="tb" id="tb">
+        <div class="tb-h"><span>$ run formula_manipal_tb</span><button class="btn ink" type="button" id="tbRun">Run ▶</button></div>
+        <p class="tb-c">// team results I contributed to</p>
+        <ol id="tbList">
+          <li><b>PASS</b><span>Electrical and accumulator scrutineering at FS Switzerland and FS Portugal: zero non-conformances</span></li>
+          <li><b>PASS</b><span>First successful international technical inspection by an Indian Formula Student team in seven years</span></li>
+          <li><b>PASS</b><span>Acceleration and Skid Pad wins at FS Portugal, the first event wins by an Indian FS team</span></li>
+          <li><b>PASS</b><span>Cost &amp; Manufacturing: 4th at FS Portugal, 11th at FS Switzerland</span></li>
+        </ol>
+        <p class="tb-sum" id="tbSum" aria-live="polite">4 passed · 0 failed</p>
+      </div>
     </div>
-</section>
-
-<section style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(40px,7vh,90px) clamp(20px,5vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(40px,6vw,80px)">
-  
-    <div data-reveal><div style="display:flex;align-items:baseline;justify-content:space-between;border-bottom:1.5px solid var(--ink);padding-bottom:16px;margin-bottom:24px">
-      <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(26px,3.4vw,40px)">Education</h2>
-      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--soft)">[ B.S. ]</span></div>
-      <h3 style="font-family:'Newsreader',serif;font-weight:500;font-size:21px;line-height:1.25">B.Tech Electrical &amp; Computer Engineering</h3>
-      <p style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.04em;color:var(--soft);margin-top:8px">Manipal Institute of Technology</p>
-      <p style="font-size:15px;color:var(--body2);margin-top:18px;line-height:1.6">Relevant coursework</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">Analog IC Design</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">Digital VLSI</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">Embedded Systems</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">Signals &amp; Systems</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">Power Electronics</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">Computer Architecture</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--soft);border:1px solid var(--line2);border-radius:3px;padding:5px 10px">Control Systems</span></div>
-    </div>
-</section>
-
-<section id="contact" style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(60px,11vh,140px) clamp(20px,5vw,72px) clamp(40px,7vh,90px)">
-  <div data-reveal style="text-align:center">
-    <span style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)">Get in touch</span>
-    <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:clamp(40px,8vw,96px);line-height:1;letter-spacing:-.02em;margin-top:22px">Let's build<br>something real.<span style="color:var(--accent)">.</span></h2>
-    <a href="mailto:kritagya2117ktk@gmail.com" class="email-btn" style="display:inline-flex;align-items:center;gap:12px;margin-top:42px;padding:16px 30px;background:var(--ink);color:var(--bg);border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.04em;text-decoration:none;transition:all .25s">kritagya2117ktk@gmail.com →</a>
-    <div style="display:flex;justify-content:center;gap:28px;margin-top:36px"><a href="#https://github.com/tamper2005" style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px" onmouseover="this.style.color='var(--ink)';this.style.borderBottomColor='var(--accent)'" onmouseout="this.style.color='var(--soft)';this.style.borderBottomColor='transparent'">GitHub</a><a href="#https://www.linkedin.com/in/kritagya-tripathi-b530a5212/" style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px" onmouseover="this.style.color='var(--ink)';this.style.borderBottomColor='var(--accent)'" onmouseout="this.style.color='var(--soft)';this.style.borderBottomColor='transparent'">LinkedIn</a><a href="#" style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px" onmouseover="this.style.color='var(--ink)';this.style.borderBottomColor='var(--accent)'" onmouseout="this.style.color='var(--soft)';this.style.borderBottomColor='transparent'">Résumé</a></div>
   </div>
 </section>
 
-<footer style="position:relative;z-index:1;border-top:1px solid var(--line);padding:28px clamp(20px,5vw,72px);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)">
+<section id="skills" class="sec">
+  <div data-reveal class="sec-head"><h2>Toolkit</h2><span>[ STACK ]</span></div>
+  <div class="skills">
+    <div data-reveal><h3>Digital design &amp; verification</h3><ul><li>Verilog</li><li>SystemVerilog testbenches</li><li>RTL design and FSMs</li><li>Digital logic</li><li>Simulation</li><li>FPGA (Vivado)</li></ul></div>
+    <div data-reveal><h3>Programming &amp; automation</h3><ul><li>C and Embedded C</li><li>Python</li><li>MATLAB</li><li>Git</li></ul></div>
+    <div data-reveal><h3>Embedded &amp; interfaces</h3><ul><li>STM32</li><li>ESP32</li><li>Teensy 4.1</li><li>SPI / isoSPI</li><li>I²C, UART</li><li>CAN</li></ul></div>
+    <div data-reveal><h3>Hardware &amp; tools</h3><ul><li>Altium Designer</li><li>LTspice</li><li>MATLAB / Simulink</li><li>Synopsys TCAD</li><li>Oscilloscope</li><li>Logic analyser</li></ul></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div data-reveal class="sec-head"><h2>Education</h2><span>[ B.TECH ]</span></div>
+  <div class="edu">
+    <div data-reveal>
+      <h3>B.Tech, Electrical &amp; Electronics Engineering</h3>
+      <p class="org">Manipal Institute of Technology, Manipal · Aug 2024 – May 2028</p>
+      <p>Relevant coursework</p>
+      <div class="chips"><span>Digital &amp; Analog IC Design</span><span>Verilog HDL</span><span>Digital Electronics</span><span>Embedded Hardware</span><span>Analog Electronics</span></div>
+    </div>
+    <div data-reveal>
+      <h3>ISWDP Fellow</h3>
+      <p class="org">India Semiconductor Workforce Development Program · IISc Bangalore, Synopsys &amp; Samsung</p>
+      <p>Merit-selected training in device physics, TCAD simulation and IC manufacturing.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="sec contact">
+  <div data-reveal>
+    <span class="eyebrow" style="justify-content:center;margin:0">Get in touch</span>
+    <h2>Let's build<br>something real<span class="acc">.</span></h2>
+    <a href="mailto:kritagya2117ktk@gmail.com" class="email">kritagya2117ktk@gmail.com →</a>
+    <div class="links">
+      <a href="https://github.com/tamper2005" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/kritagya-tripathi-b530a5212/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+</section>
+
+<footer>
   <span>© 2026 Kritagya Tripathi</span><span>Designed &amp; soldered with care</span>
-  <a href="#top" class="back-top" style="color:var(--mut);text-decoration:none">Back to top ↑</a>
+  <a href="#top">Back to top ↑</a>
 </footer>
 </div>
 
 <script>
 (function(){
+  var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   var ACCENT="#c75b39";
   var root=document.getElementById('root');
   var THEMES={
-    light:{bg:"#f4f1ea",nav:"rgba(244,241,234,.8)",ink:"#1c1a17",body:"#3a352e",body2:"#544f47",soft:"#6b655c",line:"#e4ddd0",line2:"#d9d3c7",thumb:"#ece6da",mut:"#9a917f",mut2:"#a59d8f",mut3:"#c0b8a8"},
-    dark:{bg:"#0e1110",nav:"rgba(14,17,16,.82)",ink:"#ece7db",body:"#cfc8ba",body2:"#b6afa1",soft:"#8c9382",line:"#23281f",line2:"#2d3328",thumb:"#161a12",mut:"#6f7666",mut2:"#5e6455",mut3:"#474d40"}
+    light:{bg:"#f4f1ea",nav:"rgba(244,241,234,.8)",ink:"#1c1a17",body:"#3a352e",body2:"#544f47",soft:"#6b655c",line:"#e4ddd0",line2:"#d9d3c7",thumb:"#ece6da",mut:"#9a917f",mut2:"#a59d8f",mut3:"#c0b8a8",pass:"#3d7a34"},
+    dark:{bg:"#0e1110",nav:"rgba(14,17,16,.82)",ink:"#ece7db",body:"#cfc8ba",body2:"#b6afa1",soft:"#8c9382",line:"#23281f",line2:"#2d3328",thumb:"#161a12",mut:"#6f7666",mut2:"#5e6455",mut3:"#474d40",pass:"#96d48c"}
   };
-  var theme=root.getAttribute('data-theme')||'light';var dark=false;
+  var theme=root.getAttribute('data-theme')||'dark';var dark=true;
   function applyTheme(){
     var T=THEMES[theme];dark=theme==='dark';
     Object.keys(T).forEach(function(k){root.style.setProperty('--'+k,T[k]);});
@@ -184,21 +392,14 @@ a{color:inherit}
   if(tb)tb.addEventListener('click',function(){theme=dark?'light':'dark';applyTheme();});
   applyTheme();
 
-  // reveal
+  // reveal on scroll
   var items=[].slice.call(root.querySelectorAll('[data-reveal]'));
-  items.forEach(function(el){el.style.willChange='opacity,transform';el.style.transition='opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)';el.style.opacity='0';el.style.transform='translateY(26px)';});
   function show(el){el.style.opacity='1';el.style.transform='none';}
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:.12,rootMargin:"0px 0px -8% 0px"});
+  if(!RM&&'IntersectionObserver' in window){
+    items.forEach(function(el){el.style.transition='opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)';el.style.opacity='0';el.style.transform='translateY(26px)';});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:.08,rootMargin:"0px 0px -6% 0px"});
     items.forEach(function(el){io.observe(el);});setTimeout(function(){items.forEach(show);},4000);
-  }else items.forEach(show);
-
-  // project hover
-  root.querySelectorAll('[data-project]').forEach(function(row){
-    var thumb=row.querySelector('[data-thumb]');
-    row.addEventListener('mouseenter',function(){row.style.background='rgba(199,91,57,.06)';row.style.paddingLeft='20px';if(thumb)thumb.style.transform='scale(1.04)';});
-    row.addEventListener('mouseleave',function(){row.style.background='transparent';row.style.paddingLeft='8px';if(thumb)thumb.style.transform='scale(1)';});
-  });
+  }
 
   // PCB background
   var cv=document.getElementById('pcb');
@@ -221,6 +422,7 @@ a{color:inherit}
       off=document.createElement('canvas');off.width=cv.width;off.height=cv.height;var o=off.getContext('2d');o.setTransform(dpr,0,0,dpr,0,0);
       drawStatic(o);
       pulses=[];for(var k=0;k<Math.min(14,Math.round(W/110));k++)pulses.push(spawn());
+      if(RM){ctx.clearRect(0,0,W,H);ctx.drawImage(off,0,0,W,H);}
     }
     function drawStatic(o){
       o.clearRect(0,0,W,H);var traceC=dark?'rgba(120,150,110,.22)':'rgba(150,140,120,.30)';var padC=dark?'rgba(150,180,130,.30)':'rgba(160,140,115,.40)';
@@ -230,7 +432,7 @@ a{color:inherit}
     }
     function spawn(){if(!traces.length)return{};var t=traces[Math.floor(Math.random()*traces.length)];return{poly:t,t:0,speed:rand(0.002,0.006),green:Math.random()<0.4};}
     function pointAt(poly,t){var total=poly.length-1;var seg=Math.min(Math.floor(t*total),total-1);var lt=t*total-seg;var a=poly[seg],b=poly[seg+1];return{x:a.x+(b.x-a.x)*lt,y:a.y+(b.y-a.y)*lt};}
-    window._buildPCB=function(){if(off)drawStatic(off.getContext('2d'));};
+    window._buildPCB=function(){if(off){drawStatic(off.getContext('2d'));if(RM){ctx.clearRect(0,0,W,H);ctx.drawImage(off,0,0,W,H);}}};
     function frame(){
       ctx.clearRect(0,0,W,H);if(off)ctx.drawImage(off,0,0,W,H);
       pulses.forEach(function(pu){if(!pu.poly){Object.assign(pu,spawn());return;}pu.t+=pu.speed;if(pu.t>=1){Object.assign(pu,spawn());return;}
@@ -240,17 +442,186 @@ a{color:inherit}
         ctx.fillStyle=col+'1)';ctx.beginPath();ctx.arc(pt.x,pt.y,1.7,0,7);ctx.fill();});
       requestAnimationFrame(frame);
     }
-    build();frame();var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,180);});
-    // parallax tilt
-    var mx=0,my=0,ticking=false;
-    function applyP(){ticking=false;var y=window.scrollY||0;var tilt=Math.min(y/600,1)*6;cv.style.transform='perspective(1000px) rotateX('+(tilt+my)+'deg) rotateY('+mx+'deg) translateY('+(-y*0.06)+'px) scale(1.2)';
-      var hero=document.getElementById('hero');if(hero){var f=Math.min(y/700,1);hero.style.transform='translateY('+(y*0.16)+'px)';hero.style.opacity=String(1-f*0.85);}}
-    function reqP(){if(!ticking){ticking=true;requestAnimationFrame(applyP);}}
-    window.addEventListener('scroll',reqP,{passive:true});
-    window.addEventListener('mousemove',function(e){mx=(e.clientX/window.innerWidth-0.5)*4;my=(e.clientY/window.innerHeight-0.5)*-2;reqP();},{passive:true});
-    applyP();
+    build();if(!RM)frame();
+    var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,180);});
+    if(!RM){
+      var mx=0,my=0,ticking=false;
+      var applyP=function(){ticking=false;var y=window.scrollY||0;var tilt=Math.min(y/600,1)*6;cv.style.transform='perspective(1000px) rotateX('+(tilt+my)+'deg) rotateY('+mx+'deg) translateY('+(-y*0.06)+'px) scale(1.2)';
+        var hero=document.getElementById('hero');if(hero){var f=Math.min(y/700,1);hero.style.transform='translateY('+(y*0.16)+'px)';hero.style.opacity=String(1-f*0.85);}};
+      var reqP=function(){if(!ticking){ticking=true;requestAnimationFrame(applyP);}};
+      window.addEventListener('scroll',reqP,{passive:true});
+      window.addEventListener('mousemove',function(e){mx=(e.clientX/window.innerWidth-0.5)*4;my=(e.clientY/window.innerHeight-0.5)*-2;reqP();},{passive:true});
+      applyP();
+    }
   }
 
+  // Demo 1: cell balancing
+  (function(){
+    var box=document.getElementById('cells');if(!box)return;
+    var devEl=document.getElementById('balDev'),go=document.getElementById('balGo'),rs=document.getElementById('balReset');
+    var N=18,LO=3.70,HI=4.05,v=[],bars=[],raf=0;
+    for(var i=0;i<N;i++){var b=document.createElement('i');box.appendChild(b);bars.push(b);}
+    function draw(){
+      var mx=Math.max.apply(null,v),mn=Math.min.apply(null,v);
+      for(var i=0;i<N;i++){bars[i].style.height=((v[i]-LO)/(HI-LO)*100).toFixed(2)+'%';bars[i].className=v[i]===mx?'hi':(v[i]===mn?'lo':'');}
+      devEl.textContent=Math.round((mx-mn)*1000)+' mV';
+    }
+    function unbalance(){
+      cancelAnimationFrame(raf);var r=[];for(var i=0;i<N;i++)r.push(Math.random());
+      var a=Math.min.apply(null,r),b=Math.max.apply(null,r);
+      v=r.map(function(x){return 3.80+0.2*(x-a)/(b-a);});go.disabled=false;draw();
+    }
+    function balance(){
+      var mean=v.reduce(function(s,x){return s+x;},0)/N,from=v.slice(),to=v.map(function(x){return mean+(x-mean)*17/200;});
+      go.disabled=true;
+      if(RM){v=to;draw();return;}
+      var t0=performance.now(),D=2200;
+      function step(t){var p=Math.min((t-t0)/D,1),e=1-Math.pow(1-p,3);v=from.map(function(x,i){return x+(to[i]-x)*e;});draw();if(p<1)raf=requestAnimationFrame(step);}
+      raf=requestAnimationFrame(step);
+    }
+    go.addEventListener('click',balance);rs.addEventListener('click',unbalance);unbalance();
+  })();
+
+  // Demo 2: ALU playground
+  (function(){
+    var A=document.getElementById('aluA');if(!A)return;
+    var B=document.getElementById('aluB'),ops=document.getElementById('aluOps');
+    var OPS=['ADD','SUB','AND','OR','XOR','SHL','SHR'],op='ADD';
+    ops.innerHTML=OPS.map(function(o){return '<button class="btn" type="button" data-op="'+o+'" aria-pressed="false">'+o+'</button>';}).join('');
+    function val(el){var n=parseInt(el.value,10);if(isNaN(n))n=0;return Math.max(0,Math.min(65535,n));}
+    function bits(n){return n.toString(2).padStart(16,'0').replace(/(.{4})(?!$)/g,'$1 ');}
+    function set(id,t){document.getElementById(id).textContent=t;}
+    function flag(id,on){var e=document.getElementById(id);e.classList.toggle('on',!!on);e.setAttribute('aria-label',e.title+(on?' flag set':' flag clear'));}
+    function run(){
+      var a=val(A),b=val(B),r=0,c=0,ov=0;
+      if(op==='ADD'){r=a+b;c=r>65535?1:0;r&=65535;ov=((a^r)&(b^r)&0x8000)?1:0;}
+      else if(op==='SUB'){r=(a-b)&65535;c=a<b?1:0;ov=((a^b)&(a^r)&0x8000)?1:0;}
+      else if(op==='AND')r=a&b;else if(op==='OR')r=a|b;else if(op==='XOR')r=a^b;
+      else if(op==='SHL'){c=(a>>15)&1;r=(a<<1)&65535;}
+      else if(op==='SHR'){c=a&1;r=a>>1;}
+      set('bA',bits(a));set('dA',String(a));set('bB',bits(b));set('dB',String(b));set('bR',bits(r));set('dR',String(r));
+      document.getElementById('rowB').classList.toggle('off',op==='SHL'||op==='SHR');
+      flag('fZ',r===0);flag('fC',c);flag('fV',ov);
+      [].forEach.call(ops.children,function(btn){var on=btn.getAttribute('data-op')===op;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',String(on));});
+    }
+    ops.addEventListener('click',function(e){var t=e.target.closest('[data-op]');if(t){op=t.getAttribute('data-op');run();}});
+    A.addEventListener('input',run);B.addEventListener('input',run);
+    document.getElementById('aluRnd').addEventListener('click',function(){A.value=Math.floor(Math.random()*65536);B.value=Math.floor(Math.random()*65536);op=OPS[Math.floor(Math.random()*OPS.length)];run();});
+    run();
+  })();
+
+  // Seven-segment display for the parking project
+  (function(){
+    var svg=document.getElementById('seg7');if(!svg)return;
+    var SEG={a:[8,0,24,6],b:[34,6,6,26],c:[34,38,6,26],d:[8,64,24,6],e:[0,38,6,26],f:[0,6,6,26],g:[8,32,24,6]};
+    var TEXT=[['O','abcdef'],['P','abefg'],['E','adefg'],['n','ceg']];
+    var out='';
+    TEXT.forEach(function(ch,i){
+      var x=30+i*54;
+      out+='<g transform="translate('+x+',20) skewX(-8)">';
+      Object.keys(SEG).forEach(function(k){var s=SEG[k],on=ch[1].indexOf(k)>=0;
+        out+='<rect x="'+s[0]+'" y="'+s[1]+'" width="'+s[2]+'" height="'+s[3]+'" rx="2" fill="'+(on?'#ff4a3d':'rgba(255,74,61,.08)')+'"'+(on?' style="filter:drop-shadow(0 0 4px rgba(255,74,61,.7))"':'')+'/>';});
+      out+='</g>';
+    });
+    svg.innerHTML=out;
+  })();
+
+  // Demo 3: SHE-PWM vs SPWM
+  (function(){
+    var svg=document.getElementById('sheWave');if(!svg)return;
+    var N=8192,TW=2*Math.PI,HS=[5,7,11,13],EH=[1,5,7,11,13];
+    // A waveform is {v0: its value (+1 or -1) just after 0, e: the angles in (0, 2π) where it switches}.
+    function tri(x){var p=x/TW,f=p-Math.floor(p);return f<0.5?4*f-1:3-4*f;}
+    function spwm(mf,M){
+      var g=function(th){return M*Math.sin(th)-tri(mf*th+Math.PI/2);},h=TW/N,e=[],prev=g(1e-9),v0=prev>=0?1:-1;
+      for(var i=1;i<=N;i++){var th=i<N?i*h:TW-1e-9,cur=g(th);
+        if((cur>=0)!==(prev>=0)){var x=th-h+h*prev/(prev-cur);if(x>0&&x<TW)e.push(x);}
+        prev=cur;}
+      return {v0:v0,e:e};
+    }
+    // Exact Fourier amplitude of harmonic n, integrated segment by segment between switching angles
+    function amp(wf,n){
+      var b=[0].concat(wf.e,[TW]),v=wf.v0,s=0,c=0;
+      for(var j=0;j<b.length-1;j++){s+=v*(Math.cos(n*b[j])-Math.cos(n*b[j+1]));c+=v*(Math.sin(n*b[j+1])-Math.sin(n*b[j]));v=-v;}
+      return Math.hypot(s,c)/(n*Math.PI);
+    }
+    function count(wf){var last=wf.e.length%2?-wf.v0:wf.v0;return wf.e.length+(last!==wf.v0?1:0);}
+    // Newton-Raphson for five quarter-wave switching angles: set the fundamental to M, null 5, 7, 11, 13
+    function F(a,M){return EH.map(function(n,i){var s=-1;for(var k=0;k<5;k++)s+=2*(k%2?-1:1)*Math.cos(n*a[k]);return i?s:s-M*Math.PI/4;});}
+    function Jac(a){return EH.map(function(n){return a.map(function(x,k){return -2*(k%2?-1:1)*n*Math.sin(n*x);});});}
+    function lin(A,b){
+      var n=b.length,m=A.map(function(r,i){return r.concat([b[i]]);});
+      for(var c=0;c<n;c++){
+        var p=c;for(var r=c+1;r<n;r++)if(Math.abs(m[r][c])>Math.abs(m[p][c]))p=r;
+        var tmp=m[c];m[c]=m[p];m[p]=tmp;
+        if(Math.abs(m[c][c])<1e-12)return null;
+        for(var r2=0;r2<n;r2++)if(r2!==c){var f=m[r2][c]/m[c][c];for(var k=c;k<=n;k++)m[r2][k]-=f*m[c][k];}
+      }
+      return m.map(function(r,i){return r[n]/r[i];});
+    }
+    function newton(a0,M){
+      var a=a0.slice();
+      for(var it=0;it<60;it++){
+        var f=F(a,M),err=Math.max.apply(null,f.map(Math.abs));
+        if(err<1e-10)return{a:a,it:it};
+        var d=lin(Jac(a),f.map(function(v){return -v;}));if(!d)return null;
+        a=a.map(function(x,i){return x+d[i];});
+      }
+      return null;
+    }
+    function ok(a){return a.every(function(x,i){return x>0&&x<Math.PI/2&&(!i||x>a[i-1]);});}
+    var COLD=[10,20,30,40,50].map(function(d){return d*Math.PI/180;}),last=null;
+    function solve(M){var r=last&&newton(last,M);if(!r||!ok(r.a))r=newton(COLD,M);if(r&&ok(r.a)){last=r.a;return r;}return null;}
+    // Quarter-wave symmetry: mirror the five angles to fill the half cycle, then repeat it inverted
+    function she(a){
+      var q=a.concat(a.map(function(x){return Math.PI-x;}).reverse());
+      return {v0:-1,e:q.concat([Math.PI],q.map(function(x){return x+Math.PI;}))};
+    }
+    function y(v){return (45-v*34).toFixed(1);}
+    function path(wf){var v=wf.v0,d='M0 '+y(v);wf.e.forEach(function(x){v=-v;d+=' H'+(x/TW*360).toFixed(2)+' V'+y(v);});return d+' H360';}
+    function sine(M){var d='';for(var i=0;i<=120;i++){d+=(i?' L':'M')+(i*3)+' '+y(M*Math.sin(TW*i/120));}return d;}
+    var MODES=[{k:'low',mf:11,label:'SPWM 22'},{k:'high',mf:111,label:'SPWM 222'},{k:'she',label:'SHE 22'}],mode='she';
+    var mEl=document.getElementById('sheM'),mv=document.getElementById('sheMv'),note=document.getElementById('sheNote'),btns=document.getElementById('sheModes');
+    btns.innerHTML=MODES.map(function(m){return '<button class="btn" type="button" data-k="'+m.k+'" aria-pressed="false">'+m.label+'</button>';}).join('');
+    document.getElementById('sheSpec').innerHTML=HS.map(function(n){return '<div class="sp"><span>'+n+'th</span><i><b id="sp'+n+'"></b></i><em id="spv'+n+'"></em></div>';}).join('');
+    function update(){
+      var M=parseFloat(mEl.value),w,txt;mv.textContent=M.toFixed(2);
+      if(mode==='she'){
+        var r=solve(M);
+        if(!r){note.textContent='Newton–Raphson found no valid angles at this index.';return;}
+        w=she(r.a);
+        txt='Newton–Raphson solved the five angles in '+r.it+' iteration'+(r.it===1?'':'s')+': '+r.a.map(function(x){return (x*180/Math.PI).toFixed(1)+'°';}).join(', ')+'. What’s left moves above the 13th harmonic.';
+      }else{
+        var md=MODES[mode==='low'?0:1];w=spwm(md.mf,M);
+        txt=mode==='low'?'SPWM with the same switching budget as SHE leaves big harmonics in this band.':'SPWM needs about 10× the switching events to push them down.';
+      }
+      var h1=amp(w,1);
+      HS.forEach(function(n){var p=100*amp(w,n)/h1;document.getElementById('sp'+n).style.width=Math.min(p,100)+'%';document.getElementById('spv'+n).textContent=p.toFixed(1)+'%';});
+      svg.innerHTML='<line class="wave-a" x1="0" x2="360" y1="45" y2="45"/><path class="wave-p" d="'+path(w)+'"/><path class="wave-s" d="'+sine(M)+'"/>';
+      note.textContent=txt+' ('+count(w)+' switching events per cycle.)';
+      [].forEach.call(btns.children,function(b){var on=b.getAttribute('data-k')===mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+    }
+    btns.addEventListener('click',function(e){var t=e.target.closest('[data-k]');if(t){mode=t.getAttribute('data-k');update();}});
+    mEl.addEventListener('input',update);
+    update();
+  })();
+
+  // Demo 5: run the testbench
+  (function(){
+    var btn=document.getElementById('tbRun');if(!btn)return;
+    var lis=[].slice.call(document.querySelectorAll('#tbList li')),sum=document.getElementById('tbSum');
+    btn.addEventListener('click',function(){
+      var d1=RM?0:520,d2=RM?0:180;btn.disabled=true;
+      lis.forEach(function(li){li.className='wait';li.querySelector('b').textContent='····';});
+      sum.textContent='running…';
+      var i=0;
+      (function next(){
+        if(i>=lis.length){sum.textContent=lis.length+' passed · 0 failed';btn.disabled=false;return;}
+        var li=lis[i];li.className='run';li.querySelector('b').textContent='RUN';
+        setTimeout(function(){li.className='';li.querySelector('b').textContent='PASS';i++;setTimeout(next,d2);},d1);
+      })();
+    });
+  })();
 })();
 </script>
 </body></html>

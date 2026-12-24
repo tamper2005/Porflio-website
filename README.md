@@ -1,40 +1,42 @@
 # Kritagya Tripathi — portfolio
 
-**Electronics · Embedded · VLSI**
+**Hardware design · Verification · Embedded**
 
-Pre-final-year electrical and electronics student at Manipal Institute of Technology, designing the *converter*, the *silicon*, and the firmware that ties them together.
+Third-year Electrical & Electronics Engineering undergraduate at Manipal Institute of Technology, targeting digital design and verification, with hands-on time on Verilog RTL, FPGAs and a 529 V Formula Student race car.
 
 **Live site:** https://tamper2005.github.io/Porflio-website/
-&nbsp;·&nbsp; Open to 2027 new-grad roles and internships
+&nbsp;·&nbsp; Open to internships
 &nbsp;·&nbsp; Gurugram, India
+
+> The site has demos you can play with: balance a battery pack, drive a 16-bit ALU, watch Newton–Raphson cancel inverter harmonics, and run a testbench of race-team results.
 
 ---
 
 ## Pick your path
 
-Every heading below opens when you click it. Start wherever you like.
+Every heading below opens when you click it.
 
 <details>
-<summary><b>🔋 "I care about power and batteries"</b></summary>
+<summary><b>🔋 "I care about batteries and power"</b></summary>
 <br>
 
-Go to **[HV EV battery management system](#what-i-build)** and **[Formula Manipal](#where-ive-done-it)**. That's where the 18-series pack, the LTC6813 front end and the power distribution boards live.
+Start with the **[529 V accumulator management system](#what-i-build)**, then the **[SHE-PWM inverter](#what-i-build)**.
 
 </details>
 
 <details>
-<summary><b>🧠 "Show me the silicon"</b></summary>
+<summary><b>🧠 "Show me digital design"</b></summary>
 <br>
 
-Go to **[RISC-V core tapeout](#what-i-build)** and the **[silicon flow](#how-i-build-it)**: a 5-stage RV32I pipeline taken from SystemVerilog to GDSII.
+Go to the **[16-bit ALU](#what-i-build)** and the **[FPGA parking system](#what-i-build)**, then the **[digital flow](#how-i-build-it)**.
 
 </details>
 
 <details>
-<summary><b>⚙️ "I'm here for the firmware"</b></summary>
+<summary><b>✅ "I'm hiring for verification"</b></summary>
 <br>
 
-Go to **[Quadcopter flight controller](#what-i-build)** for bare-metal and RTOS work on STM32, and **[Formula Manipal](#where-ive-done-it)** for real-time VCU firmware on a Teensy 4.1.
+The ALU is verified with a self-checking SystemVerilog testbench against a reference model. On the race car, the AMS was validated with a cell-voltage and thermistor simulator, a Python test suite and CAN logging. See **[What I build](#what-i-build)** and **[Formula Manipal](#where-ive-done-it)**.
 
 </details>
 
@@ -42,7 +44,12 @@ Go to **[Quadcopter flight controller](#what-i-build)** for bare-metal and RTOS 
 <summary><b>⏱️ "I have 30 seconds"</b></summary>
 <br>
 
-I take hardware from idea to working board: simulate, lay out the PCB, bring it up on the bench, then write the firmware that runs it. I also take digital logic from RTL to a chip layout. Try the [quiz](#quick-quiz), then open the [live site](https://tamper2005.github.io/Porflio-website/).
+- **529 V** Formula Student accumulator, 378 cells monitored
+- **200 → 17 mV** max cell deviation after active balancing
+- **0** scrutineering non-conformances at FS Switzerland and FS Portugal
+- **ISWDP Fellow** (IISc Bangalore, Synopsys & Samsung)
+
+Then try the [quiz](#quick-quiz) or open the [live site](https://tamper2005.github.io/Porflio-website/).
 
 </details>
 
@@ -51,60 +58,46 @@ I take hardware from idea to working board: simulate, lay out the PCB, bring it 
 ## What I build
 
 <details>
-<summary><b>01 · HV EV battery management system</b> — EV · PCB · Firmware · 2025</summary>
+<summary><b>01 · 529 V accumulator management system</b> — Formula Manipal</summary>
 <br>
 
-A ground-up BMS for an **18S lithium-ion pack** of Molicel P50B 21700 high-drain cells (or any Li-ion cell), built for **e-bikes and light EVs**. Hardware, firmware, enclosure and simulation all live in one repo.
+A custom AMS for a **126s3p, 378-cell** accumulator, using daisy-chained **LTC6813-1** monitors over isoSPI to measure every cell's voltage and temperature. Integrating the sensing cut packaging space by **70%**.
 
 | | |
 |---|---|
-| **What** | Cell monitoring and protection for a high-capacity, high-discharge pack |
-| **How** | An **Analog Devices LTC6813** reads all 18 cells. Teensy 4.1 firmware also reads nine NTC thermistors and latches a shutdown on any over-temperature or communication fault. A Python serial-to-WebSocket bridge feeds a browser GUI with live readings. |
-| **Why it holds up** | Trace widths, via sizing, balancing resistors, connectors and enclosure dimensions are derived from first principles and checked against datasheets and IPC standards |
-| **Stack** | Altium Designer · LTC6813 · Teensy 4.1 · C++ / PlatformIO · Python |
+| **Error budget** | Per-cell budget covering ADC modes, filter leakage and 147 µs sampling skew. Skew was the dominant error, so the acquisition firmware was revised for coherent sampling. |
+| **Balancing and SoC** | Active balancing took max cell deviation from **200 mV to 17 mV**; an Extended Kalman Filter estimates state of charge. |
+| **Protection** | Each board's LTC6813 reads 18 cells and nine NTC thermistors, and the Teensy 4.1 firmware latches a shutdown on any over-temperature or communication fault. A Python serial-to-WebSocket bridge feeds a browser GUI with live readings. |
+| **Validation** | A cell-voltage and thermistor simulator, a Python-automated test suite and CAN logging to check AMS–VCU messaging, timeouts and fault handling. |
+| **Hardware** | 4-layer HV PCBs designed to Formula Student creepage rules, with trace widths, via sizing and balancing resistors derived from first principles and checked against datasheets and IPC standards |
+| **Stack** | Embedded C · Python · LTC6813-1 · isoSPI · CAN · Teensy 4.1 · Altium Designer |
 | **Repo** | [tamper2005/Battery-Management-System](https://github.com/tamper2005/Battery-Management-System) |
 
-</details>
-
-<details>
-<summary><b>02 · Sub-1 µA wearable ECG front end</b> — Analog · PCB · BLE · 2025</summary>
-<br>
-
-A 4-layer analog front-end PCB that captures **single-lead ECG at under one microamp** and streams it over BLE to a companion app.
-
-| | |
-|---|---|
-| **What** | An ultra-low-power wearable heart monitor front end |
-| **How** | Analog front-end design aimed at a **30-day coin-cell battery life**, with BLE streaming |
-| **Stack** | Analog design · 4-layer PCB · BLE |
+![3D render of the AMS circuit board](images/bms-pcb.png)
 
 </details>
 
 <details>
-<summary><b>03 · RISC-V core tapeout on Sky130</b> — VLSI · SystemVerilog · OpenLANE · 2025</summary>
+<summary><b>02 · 16-bit ALU in Verilog RTL</b> — Verilog · SystemVerilog · Vivado · in progress</summary>
 <br>
 
-A **5-stage in-order RV32I pipeline** written in SystemVerilog and pushed through the OpenLANE flow to **GDSII** on the SkyWater 130 nm open PDK.
-
-| | |
-|---|---|
-| **What** | A RISC-V CPU core, taken all the way to a chip layout |
-| **How** | RTL in SystemVerilog, then OpenLANE from synthesis through place-and-route to GDSII |
-| **Stack** | SystemVerilog · OpenLANE · SkyWater 130 nm PDK |
+A modular 16-bit ALU with arithmetic, logical and shift operations and **zero, carry and overflow** flags, built from a multiplexed datapath and control logic. It's being verified with a **self-checking SystemVerilog testbench**, using directed and randomized stimulus, against a reference model.
 
 </details>
 
 <details>
-<summary><b>04 · Quadcopter flight controller</b> — Embedded · STM32 · FreeRTOS · 2024</summary>
+<summary><b>03 · FPGA-based parking management system</b> — Verilog · Vivado · Nexys FPGA</summary>
 <br>
 
-Bare-metal-to-RTOS firmware on an **STM32F4**, running a complementary-filter sensor-fusion loop at **1 kHz**, with failsafe handling and telemetry over a custom link.
+FSM-based password access control and real-time occupancy tracking from IR sensors on a **Nexys FPGA**, shown on a multiplexed seven-segment display. Verified in simulation before on-board testing.
 
-| | |
-|---|---|
-| **What** | The flight controller that keeps a quadcopter level |
-| **How** | Sensor fusion with a complementary filter, a 1 kHz control loop, failsafes, custom telemetry link |
-| **Stack** | C · STM32F4 · FreeRTOS |
+</details>
+
+<details>
+<summary><b>04 · SHE-PWM three-phase inverter</b> — Python · MATLAB · Newton–Raphson · FFT</summary>
+<br>
+
+Solved **five switching angles** by Newton–Raphson to null the 5th to 13th harmonics, then verified **20 dB suppression** by FFT, with about **10× fewer switching events** than SPWM.
 
 </details>
 
@@ -116,55 +109,69 @@ Bare-metal-to-RTOS firmware on an **STM32F4**, running a complementary-filter se
 
 ```mermaid
 flowchart LR
-    A["Idea and spec"] --> B["Simulate<br/>LTspice · MATLAB"]
-    B --> C["Schematic and PCB<br/>Altium · KiCad"]
-    C --> D["Bring-up<br/>soldering · scope · logic analyzer"]
-    D --> E["Firmware<br/>C/C++ · FreeRTOS · Zephyr"]
-    E --> F{"Does it work?"}
-    F -- "not yet" --> B
-    F -- "yes" --> G["Document and iterate"]
+    A["Spec and FMEA"] --> B["Simulate<br/>LTspice · MATLAB / Simulink"]
+    B --> C["Schematic and PCB<br/>Altium Designer"]
+    C --> D["Bring-up<br/>oscilloscope · logic analyser"]
+    D --> E["Firmware<br/>C · Embedded C"]
+    E --> F["Automated tests<br/>Python · CAN logging"]
+    F --> G{"All passing?"}
+    G -- "not yet" --> B
+    G -- "yes" --> H["Ship to the car"]
 ```
 
-### Silicon
+### Digital design
 
 ```mermaid
 flowchart LR
-    R["RTL<br/>Verilog · SystemVerilog"] --> S["Simulate and verify"]
-    S --> O["Synthesis and place-and-route<br/>OpenLANE"]
-    O --> T["Static timing"]
-    T --> G["GDSII<br/>Sky130"]
+    R["RTL<br/>Verilog"] --> T["Self-checking testbench<br/>SystemVerilog"]
+    T --> S["Simulate<br/>directed + randomized stimulus"]
+    S --> C{"Matches the reference model?"}
+    C -- "no" --> R
+    C -- "yes" --> F["FPGA<br/>Vivado · Nexys"]
 ```
 
 ### Toolkit
 
-| Hardware | Embedded | VLSI / digital | Tools |
+| Digital design & verification | Programming & automation | Embedded & interfaces | Hardware & tools |
 |---|---|---|---|
-| Altium Designer | C / C++ | Verilog / SystemVerilog | Python |
-| KiCad | FreeRTOS · Zephyr | OpenLANE | Git |
-| LTspice | ARM Cortex-M | Cadence Virtuoso | MATLAB |
-| Soldering and rework | I²C / SPI / UART | Vivado | Linux |
-| DFM and bring-up | Bare-metal drivers | Static timing | Scope / logic analyzer |
-| DC-DC converters | | | |
+| Verilog | C, Embedded C | STM32 | Altium Designer |
+| SystemVerilog testbenches | Python | ESP32 | LTspice |
+| RTL design, FSMs | MATLAB | Teensy 4.1 | MATLAB / Simulink |
+| Digital logic | Git | SPI / isoSPI | Synopsys TCAD |
+| Simulation | | I²C, UART | Oscilloscope |
+| FPGA (Vivado) | | CAN | Logic analyser |
 
 ---
 
 ## Where I've done it
 
 <details open>
-<summary><b>Formula Manipal</b> — Electronics and controls engineer · 2024–2026</summary>
+<summary><b>Formula Manipal</b> — Electronics & Controls Engineer · Cost & Manufacturing Lead · 2024–2026</summary>
 <br>
 
-As **Electrical System Officer** and **Autonomous System Responsible** for Team Formula Manipal:
+- Integrated the HV and LV electrical architecture across five subsystems
+- Wrote the system specification (Electrical System Form) and FMEA for the tractive system, AMS, IMD and shutdown circuit, and ran system tests and internal audits to debug hardware faults before competition
+- As Cost & Manufacturing Lead, prepared a 25-page BOM and Costed Carbonized BOM for the tractive system
 
-- Engineered the high-voltage electrical architecture
-- Designed custom 4-layer power distribution boards in Altium Designer
-- Built an 18-series, LTC6813-based battery management system with integrated thermal telemetry
-- Wrote C/C++ VCU firmware on a Teensy 4.1 for real-time sensor plausibility checks and fault handling
-- Led technical compliance and electrical safety documentation for competition
+Team results I contributed to:
+
+```text
+$ run formula_manipal_tb
+[PASS] Electrical and accumulator scrutineering, FS Switzerland and FS Portugal: zero non-conformances
+[PASS] First successful international technical inspection by an Indian FS team in seven years
+[PASS] Acceleration and Skid Pad wins at FS Portugal, the first event wins by an Indian FS team
+[PASS] Cost & Manufacturing: 4th at FS Portugal, 11th at FS Switzerland
+4 passed, 0 failed
+```
 
 </details>
 
-**Education:** B.Tech, Manipal Institute of Technology. Coursework: analog IC design, digital VLSI, embedded systems, signals and systems, power electronics, computer architecture, control systems.
+### Education
+
+**B.Tech, Electrical & Electronics Engineering**, Manipal Institute of Technology, Aug 2024 – May 2028.
+Coursework: Digital & Analog IC Design, Verilog HDL, Digital Electronics, Embedded Hardware, Analog Electronics.
+
+**ISWDP Fellow**, India Semiconductor Workforce Development Program (IISc Bangalore, Synopsys & Samsung): merit-selected training in device physics, TCAD simulation and IC manufacturing.
 
 ---
 
@@ -173,34 +180,34 @@ As **Electrical System Officer** and **Autonomous System Responsible** for Team 
 Guess, then click to check.
 
 <details>
-<summary><b>Which project keeps an eye on 18 cells at once?</b></summary>
+<summary><b>Which project took cell deviation from 200 mV down to 17 mV?</b></summary>
 <br>
 
-**The HV EV BMS.** It monitors an 18S pack through the LTC6813 front end.
+**The 529 V accumulator management system**, with active balancing.
 
 </details>
 
 <details>
-<summary><b>Which one could run for a month on a coin cell?</b></summary>
+<summary><b>What turned out to be the biggest measurement error in that AMS?</b></summary>
 <br>
 
-**The wearable ECG front end.** It draws under 1 µA and is designed for 30 days on a coin cell.
+**A 147 µs sampling skew** between cells. The fix was revising the acquisition firmware for coherent sampling.
 
 </details>
 
 <details>
-<summary><b>Which one ends as a GDSII file instead of a circuit board?</b></summary>
+<summary><b>How many switching angles does the inverter solve for, and why?</b></summary>
 <br>
 
-**The RISC-V core.** OpenLANE takes it from SystemVerilog to a Sky130 layout.
+**Five.** One sets the fundamental and four cancel the 5th, 7th, 11th and 13th harmonics, all found by Newton–Raphson.
 
 </details>
 
 <details>
-<summary><b>Which one has to make a decision 1,000 times a second?</b></summary>
+<summary><b>Which project counts cars with IR sensors?</b></summary>
 <br>
 
-**The quadcopter flight controller.** Its sensor-fusion loop runs at 1 kHz.
+**The FPGA parking management system** on a Nexys board, with a seven-segment display showing occupancy.
 
 </details>
 
@@ -208,9 +215,9 @@ Guess, then click to check.
 
 ## About this repo
 
-The whole site is one file, [`index.html`](index.html), with plain HTML, CSS and JavaScript and no build step. It has light and dark themes and an animated circuit-board background drawn on a canvas.
+The whole site is one file, [`index.html`](index.html), with plain HTML, CSS and JavaScript and no build step. The demos (cell balancing, the ALU, the SPWM vs SHE spectrum and the testbench) are small scripts at the bottom of that file. Images live in [`images/`](images).
 
-**To update the site:** edit `index.html`, then commit and push to `main`. GitHub Pages redeploys it within a minute or two.
+**To update the site:** edit `index.html`, then commit and push to `main`. GitHub Pages redeploys within a minute or two.
 
 ```bash
 git add index.html
