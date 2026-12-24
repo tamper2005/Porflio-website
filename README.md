@@ -51,16 +51,17 @@ I take hardware from idea to working board: simulate, lay out the PCB, bring it 
 ## What I build
 
 <details>
-<summary><b>01 · HV EV battery management system</b> — EV · PCB · 2025</summary>
+<summary><b>01 · HV EV battery management system</b> — EV · PCB · Firmware · 2025</summary>
 <br>
 
-A 4-layer high-voltage BMS hardware platform for an **18S battery pack**, built around the **Analog Devices LTC6813** analog front end.
+A ground-up BMS for an **18S lithium-ion pack** of Molicel P50B 21700 high-drain cells (or any Li-ion cell), built for **e-bikes and light EVs**. Hardware, firmware, enclosure and simulation all live in one repo.
 
 | | |
 |---|---|
-| **What** | Cell monitoring hardware for a high-voltage EV pack |
-| **How** | Isolated SPI interfaces, low-noise analog front-end layout, multi-channel temperature acquisition |
-| **Stack** | Altium Designer · LTC6813 · 4-layer PCB |
+| **What** | Cell monitoring and protection for a high-capacity, high-discharge pack |
+| **How** | An **Analog Devices LTC6813** reads all 18 cells. Teensy 4.1 firmware also reads nine NTC thermistors and latches a shutdown on any over-temperature or communication fault. A Python serial-to-WebSocket bridge feeds a browser GUI with live readings. |
+| **Why it holds up** | Trace widths, via sizing, balancing resistors, connectors and enclosure dimensions are derived from first principles and checked against datasheets and IPC standards |
+| **Stack** | Altium Designer · LTC6813 · Teensy 4.1 · C++ / PlatformIO · Python |
 | **Repo** | [tamper2005/Battery-Management-System](https://github.com/tamper2005/Battery-Management-System) |
 
 </details>
